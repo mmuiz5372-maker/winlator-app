@@ -13,6 +13,8 @@ jobs:
           java-version: 17
       - name: Install NDK and CMake
         run: yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-35" "ndk;24.0.8215888" "cmake;3.22.1" > /dev/null
+      - name: Move bundled files to the SAMP Win app ID
+        run: pip install zstandard && python3 tools/rebrand_assets.py app/src/main/assets
       - run: chmod +x gradlew && ./gradlew assembleDebug --stacktrace
       - uses: actions/upload-artifact@v4
         with:
