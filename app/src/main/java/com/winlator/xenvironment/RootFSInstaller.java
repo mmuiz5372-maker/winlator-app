@@ -5,6 +5,7 @@ import android.content.Context;
 import androidx.appcompat.app.AppCompatActivity;
 
 import com.winlator.MainActivity;
+import com.winlator.SampSetup;
 import com.winlator.R;
 import com.winlator.SettingsFragment;
 import com.winlator.container.Container;
@@ -70,6 +71,7 @@ public abstract class RootFSInstaller {
             if (success) {
                 rootFS.createRFSVersionFile(LATEST_VERSION);
                 resetContainerRFSVersions(activity);
+                activity.runOnUiThread(() -> SampSetup.start((MainActivity)activity));
             }
             else AppUtils.showToast(activity, R.string.unable_to_install_system_files);
 
@@ -80,6 +82,7 @@ public abstract class RootFSInstaller {
     public static void installIfNeeded(final MainActivity activity) {
         RootFS rootFS = RootFS.find(activity);
         if (!rootFS.isValid() || rootFS.getVersion() < LATEST_VERSION) install(activity);
+        else SampSetup.start(activity);
     }
 
     private static void clearOptDir(File optDir) {

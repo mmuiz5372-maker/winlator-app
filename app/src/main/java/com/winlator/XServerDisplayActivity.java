@@ -438,7 +438,11 @@ public class XServerDisplayActivity extends AppCompatActivity implements Navigat
             options.startPath = FileUtils.getDirname(intent.getStringExtra("exec_path"));
             AppUtils.restartApplication(this, options);
         }
-        else AppUtils.restartApplication(this);
+        else {
+            AppUtils.RestartApplicationOptions options = new AppUtils.RestartApplicationOptions();
+            options.selectedMenuItemId = R.id.menu_item_containers;
+            AppUtils.restartApplication(this, options);
+        }
         ForegroundService.stopSession(this);
     }
 
@@ -620,6 +624,14 @@ public class XServerDisplayActivity extends AppCompatActivity implements Navigat
             frameRating.setMode(FrameRating.Mode.values()[container.getHUDMode()]);
             frameRating.setVisibility(View.GONE);
             rootView.addView(frameRating);
+        }
+
+        if (shortcut == null && container != null && container.getExtra(SampSetup.EXTRA_KEY).equals("1")) {
+            ControlsProfile profile = inputControlsManager.getProfile(SampSetup.CONTROLS_PROFILE_ID);
+            if (profile != null) {
+                xServer.setRelativeMouseMovement(true);
+                showInputControls(profile);
+            }
         }
 
         if (shortcut != null) {

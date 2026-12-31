@@ -57,6 +57,9 @@ public class InputControlsManager {
             return;
         }
 
+        File sampProfile = new File(profilesDir, "controls-5.icp");
+        if (!sampProfile.isFile()) FileUtils.copy(context, "inputcontrols/profiles/controls-5.icp", sampProfile);
+
         SharedPreferences preferences = PreferenceManager.getDefaultSharedPreferences(context);
 
         int newVersion = AppUtils.getVersionCode(context);
